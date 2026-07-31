@@ -2,75 +2,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f2f7">
 <title>Guest WiFi</title>
 
 <style>
 :root{
-    color-scheme: light dark;
+    color-scheme:light dark;
     --bg:#f2f2f7;
     --card:#ffffff;
-    --text:#000000;
+    --group:#ffffff;
+    --text:#000;
     --secondary:#6e6e73;
-    --accent:#007aff;
     --border:#d1d1d6;
-    --success:#34c759;
+    --blue:#007aff;
+    --green:#34c759;
 }
 
-@media (prefers-color-scheme: dark){
+@media (prefers-color-scheme:dark){
 :root{
-    --bg:#000000;
+    --bg:#000;
     --card:#1c1c1e;
-    --text:#ffffff;
+    --group:#2c2c2e;
+    --text:#fff;
     --secondary:#98989d;
-    --accent:#0a84ff;
     --border:#3a3a3c;
-}
-}
-
-*{
-    box-sizing:border-box;
-}
+    --blue:#0a84ff;
+}}
+*{box-sizing:border-box}
 
 body{
     margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif;
 }
 
 .container{
-    max-width:500px;
-    margin:40px auto;
-    padding:20px;
+    max-width:480px;
+    margin:auto;
+    padding:18px;
 }
 
-.card{
-    background:var(--card);
-    border-radius:20px;
-    padding:24px;
-    box-shadow:0 8px 24px rgba(0,0,0,.12);
-}
-
-h1{
-    margin-top:0;
+.header{
     text-align:center;
+    margin:12px 0 24px;
+}
+
+.icon{
+    font-size:54px;
+}
+
+.header h1{
+    margin:10px 0 4px;
+    font-size:30px;
 }
 
 .subtitle{
-    text-align:center;
     color:var(--secondary);
-    margin-bottom:30px;
 }
 
-.section{
-    margin-bottom:24px;
+.group{
+    background:var(--group);
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:22px;
+}
+
+.row{
+    padding:16px;
+    border-bottom:1px solid var(--border);
+}
+
+.row:last-child{
+    border-bottom:none;
 }
 
 .label{
-    font-size:.9rem;
     color:var(--secondary);
+    font-size:.9rem;
     margin-bottom:6px;
 }
 
@@ -78,57 +89,57 @@ h1{
     font-size:1.2rem;
     font-weight:600;
     word-break:break-word;
-    padding:12px;
-    border:1px solid var(--border);
-    border-radius:12px;
 }
 
 button{
     width:100%;
-    margin-top:10px;
+    margin-top:12px;
+    padding:14px;
     border:none;
     border-radius:12px;
-    padding:14px;
+    background:var(--blue);
+    color:white;
     font-size:1rem;
     cursor:pointer;
-    background:var(--accent);
-    color:white;
 }
 
-button:active{
-    transform:scale(.98);
+.secondary{
+    background:#8e8e93;
 }
 
 .instructions{
-    margin-top:30px;
-    padding-top:20px;
-    border-top:1px solid var(--border);
-    color:var(--secondary);
-    line-height:1.6;
+    line-height:1.7;
 }
 
 .footer{
-    margin-top:30px;
     text-align:center;
-    font-size:.85rem;
     color:var(--secondary);
+    font-size:.85rem;
+    margin:24px 0;
 }
 
 .toast{
     position:fixed;
     left:50%;
-    bottom:30px;
+    bottom:24px;
     transform:translateX(-50%);
-    background:var(--success);
+    background:var(--green);
     color:white;
-    padding:12px 20px;
-    border-radius:30px;
+    padding:12px 22px;
+    border-radius:999px;
     opacity:0;
     transition:.25s;
 }
 
 .toast.show{
     opacity:1;
+}
+
+.updated{
+    text-align:center;
+    color:var(--secondary);
+    margin-top:8px;
+    font-size:.9rem;
 }
 </style>
 </head>
@@ -137,38 +148,52 @@ button:active{
 
 <div class="container">
 
-<div class="card">
-
-<h1>📶 Guest WiFi</h1>
-
-<div class="subtitle">
-Welcome! Feel free to use our guest network.
+<div class="header">
+<div class="icon">📶</div>
+<h1>Guest WiFi</h1>
+<div class="subtitle">Welcome! Connect to our guest network.</div>
 </div>
 
-<div class="section">
+<div class="group">
+
+<div class="row">
 <div class="label">Network Name (SSID)</div>
-<div class="value" id="ssid">Deco Mesh_Guest</div>
-<button onclick="copyText('ssid')">
-Copy Network Name
-</button>
+<div class="value" id="ssid">YourGuestWiFi</div>
+<button onclick="copy('ssid')">Copy Network Name</button>
 </div>
 
-<div class="section">
+<div class="row">
 <div class="label">Password</div>
-<div class="value" id="password">LudwigGuest</div>
-<button onclick="copyText('password')">
-Copy Password
-</button>
+<div class="value" id="password">ReplaceWithYourPassword</div>
+<button onclick="togglePassword()">Show / Hide Password</button>
+<button onclick="copy('password')">Copy Password</button>
 </div>
 
-<div class="instructions">
-<strong>To connect:</strong>
+</div>
+
+<div class="group">
+
+<div class="row instructions">
+
+<strong>How to Connect</strong>
 
 <ol>
-<li>Open <strong>Settings → Wi-Fi</strong>.</li>
-<li>Select <strong>Deco Mesh_Guest</strong>.</li>
-<li>Paste or enter the password.</li>
+<li>Tap <strong>Open Wi-Fi Settings</strong> below.</li>
+<li>Select <strong>YourGuestWiFi</strong>.</li>
+<li>Paste or type the password.</li>
 </ol>
+
+<button onclick="openWiFi()">Open Wi-Fi Settings</button>
+
+<button class="secondary" onclick="shareInfo()">Share WiFi Info</button>
+
+</div>
+
+</div>
+
+<div class="updated">
+Last Updated:
+<span id="updated"></span>
 </div>
 
 <div class="footer">
@@ -177,37 +202,91 @@ Thank you for visiting!
 
 </div>
 
-</div>
-
 <div class="toast" id="toast">
-Copied to clipboard!
+Copied!
 </div>
 
 <script>
-async function copyText(id){
 
-const text=document.getElementById(id).innerText;
+const actualPassword="ReplaceWithYourPassword";
+let visible=false;
 
-try{
-    await navigator.clipboard.writeText(text);
-    showToast();
+document.getElementById("password").textContent="••••••••••••••••";
+
+document.getElementById("updated").textContent=
+new Date(document.lastModified).toLocaleDateString();
+
+function copy(id){
+    let text;
+
+    if(id==="password")
+        text=actualPassword;
+    else
+        text=document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(text).then(showToast);
 }
-catch(err){
-    const area=document.createElement("textarea");
-    area.value=text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    document.body.removeChild(area);
-    showToast();
-}
+
+function togglePassword(){
+
+    const p=document.getElementById("password");
+
+    visible=!visible;
+
+    p.textContent=visible
+        ? actualPassword
+        : "••••••••••••••••";
 
 }
 
 function showToast(){
-    const toast=document.getElementById("toast");
-    toast.classList.add("show");
-    setTimeout(()=>toast.classList.remove("show"),1800);
+
+    const t=document.getElementById("toast");
+
+    t.classList.add("show");
+
+    setTimeout(()=>t.classList.remove("show"),1800);
+
+}
+
+function openWiFi(){
+
+    // Android may honor this.
+    window.location="intent://wifi#Intent;scheme=android.settings;end";
+
+    // iPhone cannot jump directly to Wi-Fi settings.
+    setTimeout(function(){
+
+        alert("On iPhone:\n\nOpen Settings → Wi-Fi and select the guest network.");
+
+    },300);
+
+}
+
+async function shareInfo(){
+
+    const text=
+`Guest WiFi
+
+Network: ${document.getElementById("ssid").innerText}
+
+Password: ${actualPassword}`;
+
+    if(navigator.share){
+
+        navigator.share({
+            title:"Guest WiFi",
+            text:text
+        });
+
+    }else{
+
+        navigator.clipboard.writeText(text);
+
+        showToast();
+
+    }
+
 }
 </script>
 
